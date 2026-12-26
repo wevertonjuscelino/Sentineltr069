@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.25.10'
+          go-version: '1.27.5'
           cache: true
       - name: Install templ (matched to go.mod)
         # Pinamos no mesmo SHA do runtime (go.mod). `@latest` quebra quando o
@@ -26,11 +26,10 @@ jobs:
       - name: templ generate
         # _templ.go são gitignored — gerar antes do lint resolver os tipos.
         run: templ generate
-      - uses: golangci/golangci-lint-action@v6
+      - uses: golangci/golangci-lint-action@v9
         with:
-          # Compilado com o Go do job: o binário pronto da v1.64.8 foi feito com
-          # Go 1.24 e recusa um go.mod em 1.25.
-          version: v1.64.8
+          # Compilado com o Go do job, para nunca ficar atrás da versão do projeto.
+          version: v2.16.0
           install-mode: goinstall
           args: --timeout=5m
 
@@ -40,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.25.10'
+          go-version: '1.27.5'
           cache: true
       - name: Install templ (matched to go.mod)
         # Pinamos no mesmo SHA do runtime (go.mod). `@latest` quebra quando o
@@ -63,7 +62,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.25.10'
+          go-version: '1.27.5'
           cache: true
       - name: Install templ (matched to go.mod)
         # Pinamos no mesmo SHA do runtime (go.mod). `@latest` quebra quando o
@@ -88,7 +87,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.25.10'
+          go-version: '1.27.5'
           cache: true
       - name: Install templ (matched to go.mod)
         # Pinamos no mesmo SHA do runtime (go.mod). `@latest` quebra quando o
