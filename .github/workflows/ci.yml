@@ -28,7 +28,10 @@ jobs:
         run: templ generate
       - uses: golangci/golangci-lint-action@v6
         with:
-          version: latest
+          # Compilado com o Go do job: o binário pronto da v1.64.8 foi feito com
+          # Go 1.24 e recusa um go.mod em 1.25.
+          version: v1.64.8
+          install-mode: goinstall
           args: --timeout=5m
 
   templ-check:
